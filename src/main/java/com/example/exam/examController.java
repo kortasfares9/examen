@@ -16,6 +16,8 @@ public class examController {
         "Keep dependencies updated: most breaches use known CVEs.",
         "Apply least privilege to every token and service account.",
         "Fail the pipeline early: security checks belong before deploy."
+        "Use a linter to catch common security issues."
+        "Use a dependency scanner to catch known vulnerabilities."
     );
 
     @GetMapping("/")
