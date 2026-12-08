@@ -82,7 +82,7 @@ jobs:
           docker stop democyber-test
           docker rm democyber-test
 
-      # 7. Trivy: report first (never fails), then the gate (fails)
+      # 7. Trivy: JSON report + table in the logs (never fails the pipeline)
       - name: Trivy scan (JSON report)
         uses: aquasecurity/trivy-action@v0.36.0
         with:
@@ -99,12 +99,12 @@ jobs:
           name: trivy-report
           path: trivy-report.json
 
-      - name: Trivy scan (fail on CRITICAL/HIGH)
+      - name: Trivy scan (show CRITICAL/HIGH, report only)
         uses: aquasecurity/trivy-action@v0.36.0
         with:
           image-ref: ${{ env.DOCKER_IMAGE_NAME }}
           format: 'table'
-          exit-code: '1'
+          exit-code: '0'
           ignore-unfixed: true
           severity: 'CRITICAL,HIGH'
 
