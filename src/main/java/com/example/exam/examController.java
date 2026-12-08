@@ -15,8 +15,8 @@ public class examController {
         "Run containers as a non-root user.",
         "Keep dependencies updated: most breaches use known CVEs.",
         "Apply least privilege to every token and service account.",
-        "Fail the pipeline early: security checks belong before deploy."
-        "Use a linter to catch common security issues."
+        "Fail the pipeline early: security checks belong before deploy.",
+        "Use a linter to catch common security issues.",
         "Use a dependency scanner to catch known vulnerabilities."
     );
 
